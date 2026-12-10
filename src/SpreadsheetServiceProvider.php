@@ -65,7 +65,7 @@ class SpreadsheetServiceProvider extends ServiceProvider
                 return new RedisCachePool($client);
             }
 
-            if ($client instanceof \Predis\Client) {
+            if ($client instanceof \Predis\Client && class_exists(PredisCachePool::class)) {
                 return new PredisCachePool($client);
             }
 
